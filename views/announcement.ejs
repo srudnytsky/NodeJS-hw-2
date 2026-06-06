@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= announcement.title %> — Дошка оголошень</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <nav>
+    <a href="/" class="nav-logo">📋 <span>Дошка</span> оголошень</a>
+    <div class="nav-actions">
+      <a href="/announcements" class="btn btn-primary">+ Додати оголошення</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <a href="/" class="back-link">← Повернутись до всіх оголошень</a>
+
+    <%
+      const categoryMap = {
+        sale:    { label: '📦 Продаж',   cls: 'badge-sale' },
+        service: { label: '🔧 Послуги',  cls: 'badge-service' },
+        job:     { label: '💼 Робота',   cls: 'badge-job' },
+        other:   { label: '📌 Інше',     cls: 'badge-other' }
+      };
+      const cat = categoryMap[announcement.category] || categoryMap.other;
+
+      const publishedDate = new Date(announcement.createdAt).toLocaleDateString('uk-UA', {
+        day: 'numeric', month: 'long', year: 'numeric'
+      });
+    %>
+
+    <div class="announcement-detail">
+      <div class="detail-header">
+        <span class="card-badge <%= cat.cls %>"><%= cat.label %></span>
+        <h1 class="detail-title"><%= announcement.title %></h1>
+      </div>
+
+      <div class="detail-meta">
+        <div class="meta-item">
+          <span class="meta-label">Ціна</span>
+          <span class="meta-value meta-price"><%= announcement.price.toLocaleString('uk-UA') %> грн</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Опубліковано</span>
+          <span class="meta-value"><%= publishedDate %></span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Категорія</span>
+          <span class="meta-value"><%= cat.label %></span>
+        </div>
+      </div>
+
+      <p class="detail-description"><%= announcement.description %></p>
+
+      <div class="contact-block">
+        <div class="label">Контакти:</div>
+        <div class="value"><%= announcement.contactInfo %></div>
+      </div>
+
+      <div class="detail-actions">
+        <a href="/" class="btn btn-ghost">← Всі оголошення</a>
+        <button id="delete-btn" class="btn btn-danger">🗑 Видалити оголошення</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const deleteBtn = document.querySelector('#delete-btn');
+    const announcementId = <%= announcement.id %>;
+
+    deleteBtn.addEventListener('click', async () => {
+      if (!confirm('Ви впевнені що хочете видалити це оголошення?')) {
+        return;
+      }
+
+      try {
+        const response = await fetch(`/announcements/${announcementId}`, {
+          method: 'DELETE'
+        });
+
+        if (response.ok) {
+          window.location.href = '/';
+        } else {
+          alert('Помилка при видаленні');
+        }
+      } catch (error) {
+        alert('Помилка при видаленні');
+      }
+    });
+  </script>
+</body>
+</html>

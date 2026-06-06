@@ -1,0 +1,17 @@
+{
+  "name": "announcement-board",
+  "version": "1.0.0",
+  "description": "Дошка оголошень — веб-застосунок для публікації та перегляду оголошень",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "ejs": "^3.1.10",
+    "express": "^5.0.1",
+    "prisma": "^5.22.0"
+  }
+}
